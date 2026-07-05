@@ -1,0 +1,156 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #0a0000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: #fff;
+}
+
+.lamp{
+    height: 200px;
+    width: 100px;
+    position: relative;
+    margin: 50px auto;
+    cursor: pointer;
+}
+
+.shade{
+    height: 0px;
+    width: 0px;
+    border-left: 80px solid transparent;
+    border-right: 80px solid transparent;
+    border-bottom: 100px solid #f0e9e9;
+    border-top: 20px solid #f4eded;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.bulb{
+    height: 50px;
+    width: 50px;
+    background-color: #333;
+    border-radius: 50%;
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: none;
+    transition: .5s;
+}
+
+/* Triangular beam of light shining down from the bulb */
+.beam{
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-top: 300px solid rgba(241, 196, 15, 0.15);
+    position: absolute;
+    top: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity .5s;
+    filter: blur(4px);
+    pointer-events: none;
+}
+
+.rod{
+    height: 100px;
+    width: 10px;
+    background-color: #ede5e5;
+    position: absolute;
+    top: 120px;
+    left: 80%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.base{
+    height: 15px;
+    width: 60px;
+    background-color: #ede5e5;
+    position: absolute;
+    top: 220px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.light{
+    opacity: 0;
+    transition: .5s;
+    display: flex;
+    justify-content: center;
+}
+
+.login-box{
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 30px;
+    width: 280px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .5s;
+}
+
+.login-box h2{
+    margin-bottom: 20px;
+}
+
+.login-box input{
+    display: block;
+    width: 100%;
+    margin: 8px 0 16px;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background-color: #0a0000;
+    color: #fff;
+}
+
+.login-box button{
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #f1c40f;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-box button:hover{
+    background-color: #d4ac0d;
+}
+
+/* Active (lamp turned on) states */
+.active .bulb{
+    background-color: #f1c40f;
+    box-shadow: 0 0 30px #f1c40f, 0 0 60px #f1c40f, 0 0 60px #f1c40f, 0 0 80px #f1c40f;
+}
+
+.active .beam{
+    opacity: 1;
+}
+
+.active .light{
+    opacity: 1;
+}
+
+.active .login-box{
+    opacity: 1;
+    transform: translateY(0);
+}
